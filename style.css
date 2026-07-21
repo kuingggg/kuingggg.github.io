@@ -157,6 +157,10 @@ header, footer {
     width: 190px;
     text-align: center;
 }
+header {
+    max-height: calc(100vh - 50px);
+    overflow-y: auto;
+}
 h2 .hlnk, h3 .hlnk {
     visibility: hidden;
     padding: 0 10px;
