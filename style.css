@@ -171,6 +171,17 @@ h2:hover .hlnk, h3:hover .hlnk {
 #ml ul {margin:0;
     padding-left:1em;}
 
+details {
+    margin-bottom: 20px;
+}
+details > summary {
+    cursor: pointer;
+    color: #267CB9;
+}
+details > summary:hover {
+    color: blueviolet;
+}
+
 
 @media print, screen and (max-width: 820px) {
     body {
