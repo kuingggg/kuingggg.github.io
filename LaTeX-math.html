@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LaTeX 数学公式简易教程</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ["\\(", "\\)"]],
+                processEscapes: true,
+                tags: "ams",
+                macros: {
+                    mbb: '\\mathbb',
+                    riff: '\\implies',
+                    liff: '\\impliedby',
+                    abs: ['\\left\\lvert #1\\right\\rvert', 1],
+                    rmd: '\\mathop{}\\!\\mathrm{d}',
+                    vv: '\\overrightarrow',
+                    sslash: '\\mathrel{/\\mkern-3mu/}',
+                    px: '\\mathrel{/\\mkern-3mu/}',
+                    pqd: '\\stackrel{/\\!/}{=}',
+                    veps: '\\varepsilon',
+                    du: '^\\circ',
+                    bsb: '\\boldsymbol',
+                    bm: '\\boldsymbol',
+                    kongji: '\\varnothing',
+                    buji: '\\complement',
+                    S: ['S_{\\triangle #1}', 1],
+                    led: '\\left\\{\\begin{aligned}',
+                    endled: '\\end{aligned}\\right.',
+                    edr: '\\left.\\begin{aligned}',
+                    endedr: '\\end{aligned}\\right\\}',
+                    an: '\\{a_n\\}',
+                    bn: '\\{b_n\\}',
+                    cn: '\\{c_n\\}',
+                    xn: '\\{x_n\\}',
+                    Sn: '\\{S_n\\}',
+                    inR: '\\in\\mbb R',
+                    inN: '\\in\\mbb N',
+                    inZ: '\\in\\mbb Z',
+                    inC: '\\in\\mbb C',
+                    inQ: '\\in\\mbb Q',
+                    Rtt: '\\text{Rt}\\triangle',
+                    LHS: '\\text{LHS}',
+                    RHS: '\\text{RHS}',
+                    arccot: '\\operatorname{arccot}',
+                    arcsinh: '\\operatorname{arcsinh}',
+                    arccosh: '\\operatorname{arccosh}',
+                    arctanh: '\\operatorname{arctanh}',
+                    arccoth: '\\operatorname{arccoth}',
+                },
+                packages: { '[+]': ['noerrors', 'mathtools'] }
+            },
+            options: {
+                ignoreHtmlClass: 'blockcode',
+                // skipHtmlTags: {
+                //     '[-]': ['code']
+                // },
+                menuOptions: {
+                    settings: {
+                        texHints: false,
+                        assistiveMml: false,
+                        enrich: false,
+                        speech: false,
+                        braille: false,
+                        zoom: "DoubleClick",
+                        alt: false,
+                        renderer: 'SVG'
+                    }
+                }
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/mathtools']
+            },
+            svg: {
+                fontCache: 'global',
+                //font: 'mathjax-stix2'
+            },
+            output: {
+                displayOverflow: 'scroll'
+            }
+        };
+    </script>
+
+    <script src="https://unpkg.com/mathjax@4.1.3/tex-svg.js"></script>
+
+    <style>
+        body {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .content {
+            margin: 50px auto;
+            max-width: 800px;
+        }
+    
+        #fb1,
+        #fb2 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: green;
+        }
+    
+        label {
+            cursor: pointer;
+        }
+    
+        label:hover {
+            background-color: lightgoldenrodyellow;
+        }
+    
+        for1,
+        for2 {
+            display: none;
+        }
+    
+        /* for2 {
+                text-indent: 2em;
+            } */
+    
+        #b1:checked~for1 {
+            display: initial;
+        }
+    
+        #b2:checked~for2 {
+            display: initial;
+        }
+    
+        #b1:checked~* for1 {
+            display: initial;
+        }
+    
+        #b2:checked~* for2 {
+            display: initial;
+        }
+    
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+        }
+    
+        table td {
+            text-align: left;
+            padding: 8px;
+            border: 1px solid lightgray;
+        }
+    
+        table td:nth-child(2n), #zdydmb {
+            font-family: monospace;
+            font-size: 16px;
+        }
+    
+        .t_table td:nth-child(2n-1) {
+            width: 40%;
+        }
+    </style>
+</head>
+
+<body>
+  <div class="content">
+    <input type="radio" name="xx" id="b1" checked> <label for="b1" id="fb1">简洁版（快速入门）</label><br>
+    <input type="radio" name="xx" id="b2"> <label for="b2" id="fb2">啰嗦版（包含更多细节说明）</label><br>
+    <for2>
+        <br>温馨提示：带星号＊的段落可能不易理解（或是废话），初学者可以先忽略。
+    </for2>
+
+    <hr>
+
+    <h2>基础概念与常用代码表</h2>
+
+    LaTeX 数学公式的排版方式分为两种：<br><strong><span style="color:Blue">行内公式</span></strong>
+    <for1>——与文字排在同一行</for1>
+    <for2>，亦称为随文模式(inline mode)，是将公式 <span style="color:Blue">镶嵌在普通文段内</span></for2>，像 $c^2=a^2+b^2$ 这样<for2>
+        ，跟文字排在一起，谓之“随文”
+    </for2>。<br><strong><span style="color:Blue">行间公式</span></strong>
+    <for1>——公式独占一行并居中显示</for1>
+    <for2>，亦称为展示模式(display mode)，是将公式 <span style="color:Blue">独占一行并居中显示</span></for2>
+    ，像下面这个公式这样\[c^2=a^2+b^2\]除了居中的不同外，两者在分式、和式等“高大式子”的显示格式也会有不同，下面的例子将会看到。<br>
+    <for2>
+        行间公式通常用来显示文中重点的或者复杂的公式，同时还可以使其自动编号，以便其他地方进行引用。<br>其实，“随文模式”、“展示模式”这两个名称是更加准确的，只不过一直以来我都叫惯了“行内”、“行间”，所以这里仍然用旧称呼。<br>
+    </for2><br><span style="color:Blue"><span
+            style="font-size:x-large"><strong>【输入方法】</strong></span></span><br><br><strong>1、行内公式的输入格式：</strong><br><br><span
+        style="color:Blue"><span style="font-size:xx-large"><code>$公式代码$</code></span></span>　或者　<span
+        style="color:Blue"><span style="font-size:xx-large"><code>\(公式代码\)</code></span></span><br>
+    <for2><br>提倡用前者。美元符号 <code>$</code> 为 <span style="color:Blue">纯英文输入法状态下</span> 按 Shift+4
+        所得。<br></for2><br>例 1.1：<code>$a^2+x_3=C_n^m$</code> 显示 $a^2+x_3=C_n^m$<br><br>例 1.2：<for2><code>$a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}$</code> 显示 $a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}$<br><br>例 1.3：</for2><code>$\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}$</code> 显示
+    $\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}$<br><br><strong>2、行间公式的输入格式：</strong><br><br><span
+        style="color:Blue"><span style="font-size:xx-large"><code>\[公式代码\]</code></span></span>　或者　<span
+        style="color:Blue"><span style="font-size:xx-large"><code>$$公式代码$$</code></span></span><br>
+    <for2><br>＊或者使用环境（<code>\begin{...}...\end{...}</code>，后面再详讲）<br><br>提倡用前者。反斜杠 \ 在 F11 下边（台式机键盘），也要在 <span
+            style="color:Blue">纯英文输入法状态下</span> 输入。<br></for2><br>例 2.1：<code>\[a^2+x_3=C_n^m\]</code> 显示
+    \[a^2+x_3=C_n^m\]例
+    2.2：<for2><code>\[a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}\]</code> 显示 \[a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}\]例 2.3：</for2><code>\[\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}\]</code> 显示 \[\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}\]
+    <for2>＊用环境输入的多行公式，例 2.4：
+<pre>\begin{align*}
+f(x) & = ax^2+bx+c\\
+& = a(x-x_1)(x-x_2)\\
+& = a\left( x-\frac{-b+\sqrt{b^2-4ac}}{2a} \right)\left( x-\frac{-b-\sqrt{b^2-4ac}}{2a} \right)
+\end{align*}</pre>
+            \begin{align*}
+            f(x) & = ax^2+bx+c\\
+            & = a(x-x_1)(x-x_2)\\
+            & = a\left( x-\frac{-b+\sqrt{b^2-4ac}}{2a} \right)\left( x-\frac{-b-\sqrt{b^2-4ac}}{2a} \right)
+            \end{align*}</for2><br><span
+        style="color:Blue"><span style="font-size:x-large"><strong>【常用代码表<for2>及细节</for2>】</strong></span></span><br><br>
+        <!-- 注：带
+    $\newcommand\zdy{\color{green}{^{\#}}}\zdy$ 的表示这是<a href="forum.php?mod=viewthread&tid=6"
+        target="_blank">本论坛的自定义命令</a>。<br><br> -->
+    <table class="t_table">
+        <tr>
+            <td>上下标：$x^n$, $x^{123}$, $x_n$, $x_{123}$, $C_n^m$, $C_{100}^{50}$</td>
+            <td>x^n, x^{123}, x_n, x_{123}, C_n^m, C_{100}^{50}</td>
+        </tr>
+    </table>
+    <for2>【注意】当上标或下标非单个字符时要用 { } 括起来，否则只会对首个字符生效，如 <code>$x^10$</code> 显示 $x^10$，下同。<br><br><span
+            style="color:Blue">对数、三角函数等常用的专有函数名都有其相应命令，输入方法只需在函数名前加 \ 即可</span>，如 \ln 、\sin 等，显示为直立体。<br></for2>
+    <table class="t_table">
+        <tr>
+            <td>对数、三角函数：<br>$\log_ab$, $\ln x$, $\lg10$, $\sin x$, $\cos2x$, <br>$\tan\pi$, $\cot^222$, $\arcsin x$,
+                <!-- <br>$\arccot x$, $\arcsinh x$ -->
+            </td>
+            <td>\log_ab, \ln x, \lg10, \sin x, \cos2x, <br>\tan\pi, \cot^222, \arcsin x, 
+                <!-- <br>\arccot x$\zdy$, \arcsinh
+                x$\zdy$</td> -->
+        </tr>
+    </table>
+    <for2>【注意】\ln 与 x 之间的空格不能少，\sin x 也是，而 \cos2x、\tan\pi 就无所谓，也就是说：命令与其后的英文字母不能直接相连，下同。
+        <!-- <br>＊默认没有的 \arccot, \arcsinh, \arccosh, \arctanh, \arccoth 现在论坛也定义了，而像 \sech 这种太少用就不定了，需要时用 \operatorname{sech} 即可。 -->
+        <br><br></for2>
+    <table class="t_table">
+        <tr>
+            <td> 根式：$\sqrt{a}$, $\sqrt{xyz}$, $\sqrt{2}$, $\sqrt[3]{2}$<for2>, $\sqrt[3]{\sqrt[3]{333}}$</for2>
+            </td>
+            <td>\sqrt{a}, \sqrt{xyz}, \sqrt{2}, \sqrt[3]{2}<for2>, \sqrt[3]{\sqrt[3]{333}}</for2>
+            </td>
+        </tr>
+        <tr>
+            <td>分式：\[\frac{1}{2}, \frac{1}{23}, \frac{a}{b}, \frac{x}{y+z}\]</td>
+            <td>\frac{1}{2}, \frac{1}{23}, \frac{a}{b}, \frac{x}{y+z}</td>
+        </tr>
+    </table>
+    <for2>＊由于单个字符可省略花括号，所以它们可以简写成 \frac12, \frac1{23}, \frac ab, \frac x{y+z}, \sqrt a, \sqrt2, \sqrt[3]2，甚至 \frac\pi2
+        也可以。<br><br></for2>
+    <table class="t_table">
+        <tr>
+            <td>花括号的输出：$\{abc\}$</td>
+            <td>\{abc\}<for1>　注：因花括号用作代码中的分组，要输出其本身就要加 \ ，其他括号无需加</for1>
+            </td>
+        </tr>
+    </table>
+    <for2>这是因为 {...} 用于代码中表示整体，故直接输入 {abc} 是显示不出花括号的。（其他括号无此问题）<br><br></for2>
+    <table class="t_table">
+        <tr>
+            <td>导数：$f'(x)$, $f''(x)$, $f'''(x)$</td>
+            <td>f'(x), f''(x), f'''(x)<for1>　注：' 是单引号，'' 是俩单引号而非双引号</for1>
+            </td>
+        </tr>
+    </table>
+    <for2>【注意】导数的输入在 LaTeX 中是最方便的，<span style="color:Blue">不用打上标</span>，就直接打一撇 '
+        就行，也就是按一下键盘上的“右单引号”键（台式机键盘在中括号下面），二阶导数就打两撇（是按两次，而 <span style="color:Blue">不是按双引号键！</span>），三阶就三撇，如此类推。<br><br>
+    </for2>
+    <table class="t_table">
+        <tr>
+            <td>和式、积式：\[\sum_{k=1}^nf(k), \prod_{k=1}^nf(k)\]</td>
+            <td>\sum_{k=1}^nf(k), \prod_{k=1}^nf(k)</td>
+        </tr>
+        <tr>
+            <td>极限、无穷：\[\lim_{x\to0}x^{-1}=\infty\]</td>
+            <td>\lim_{x\to0}x^{-1}=\infty</td>
+        </tr>
+        <tr>
+            <td>积分：\[\int_a^bf(x)dx\]</td>
+            <td>\int_a^bf(x)dx</td>
+        </tr>
+    </table>
+    <!-- <for2>如果想让 d 变成直立，建议使用本论坛自定义的 \rmd 命令：\int_a^bf(x)\rmd x 显示 $\int_a^bf(x)\rmd x$<br><br></for2> -->
+    <table class="t_table">
+        <tr>
+            <td>正负：$\pm1$, $\mp1$, $\pm x$, $\mp x$ </td>
+            <td>\pm1, \mp1, \pm x, \mp x</td>
+        </tr>
+        <tr>
+            <td>乘除：$a\cdot b$, $1\times2$, $355\div113$</td>
+            <td>a\cdot b, 1\times2, 355\div113</td>
+        </tr>
+        <tr>
+            <td>大小：$\ge$, $\le$, $\ne$, $\equiv$, $\approx$, $\geqslant$, $\leqslant$</td>
+            <td>\ge, \le, \ne, \equiv, \approx, \geqslant, \leqslant</td>
+        </tr>
+        <tr>
+            <td>常用希腊字母：<br>$\pi$, $\alpha$, $\beta$, $\gamma$, $\theta$, $\rho$, <br>$\lambda$, $\mu$, $\Delta$, $\xi$,
+                $\omega$, <br>$\phi$（$\varphi$）, $\epsilon$（$\varepsilon$）</td>
+            <td>\pi, \alpha, \beta, \gamma, \theta, \rho, <br>\lambda, \mu, \Delta, \xi, \omega, <br>\phi（\varphi）,
+                \epsilon（\varepsilon）</td>
+        </tr>
+        <tr>
+            <td>相似（或等价量）、全等：$\sim$, $\cong$</td>
+            <td>\sim, \cong</td>
+        </tr>
+        <tr>
+            <td>几何符号：$\triangle$, $\odot$, $\angle$, $\perp$, $30^\circ$</td>
+            <td>\triangle, \odot, \angle, \perp, 30^\circ
+                <!-- （或 30\du$\zdy$） -->
+            </td>
+        </tr>
+    </table>
+    <for2>【注意】不要用 $\Delta$（\Delta）来表示三角形，判别式才是 $\Delta$。<br><br>箭头系列：</for2>
+    <table class="t_table">
+        <tr>
+            <td>$\rightarrow$, $\leftarrow$, $\leftrightarrow$, <br>$\Rightarrow$, $\Leftarrow$, $\Leftrightarrow$</td>
+            <td>\rightarrow（或 \to）, \leftarrow（或 \gets）, \leftrightarrow, <br>\Rightarrow, \Leftarrow, \Leftrightarrow
+            </td>
+        </tr>
+        <tr>
+            <td>$\longrightarrow$, $\longleftarrow$, $\longleftrightarrow$, <br>$\Longrightarrow$, $\Longleftarrow$,
+                $\Longleftrightarrow$</td>
+            <td>\longrightarrow, \longleftarrow, \longleftrightarrow, <br>\Longrightarrow
+                <!-- （或 \riff$\zdy$） -->
+                ,
+                \Longleftarrow
+                <!-- （或 \liff$\zdy$） -->
+                , \Longleftrightarrow（或 \iff）</td>
+        </tr>
+        <tr>
+            <td>$\nrightarrow$, $\nleftarrow$, $\nleftrightarrow$, <br>$\nRightarrow$, $\nLeftarrow$, $\nLeftrightarrow$
+            </td>
+            <td>\nrightarrow, \nleftarrow, \nleftrightarrow, <br>\nRightarrow, \nLeftarrow, \nLeftrightarrow</td>
+        </tr>
+        <tr>
+            <td>$\nearrow$, $\searrow$, $\nwarrow$, $\swarrow$</td>
+            <td>\nearrow, \searrow, \nwarrow, \swarrow</td>
+        </tr>
+        <tr>
+            <td>$A\xlongequal[bb]{aa}B$, $A\xrightarrow[bb]{aa}B$, $A\xleftarrow[bb]{aa}B$</td>
+            <td>A\xlongequal[bb]{aa}B, A\xrightarrow[bb]{aa}B, A\xleftarrow[bb]{aa}B</td>
+        </tr>
+        <tr>
+            <td>$\vec a$, $\overrightarrow{a}$, $\overrightarrow{AB}$
+                <!-- <for1>, $\bm a$（粗体向量）</for1> -->
+            </td>
+            <td>\vec a, \overrightarrow{a}
+                <!-- （或 \vv{a}$\zdy$） -->
+                , \overrightarrow{AB}
+                <!-- （或 \vv{AB}$\zdy$） -->
+                <!-- <for1>, \bm a$\zdy$
+                </for1> -->
+            </td>
+        </tr>
+    </table>
+    <for2>记忆方法：单线小写，双线大写，长线+long，否定+n，斜线 ne=north east, sw=south west 等。<br>另外 \vec 只适用于单个字母的向量
+        <!-- （建议单字母向量用粗体：\bm a$\zdy$ 效果 $\bm a$） -->
+        。<br><br></for2>
+    <table class="t_table">
+        <tr>
+            <td>逻辑：$\exists$, $\forall$, $\neg$, $\vee$, $\wedge$</td>
+            <td>\exists, \forall, \neg（或 \lnot）, \vee（或 \lor）, \wedge（或 \land）</td>
+        </tr>
+        <tr>
+            <td>补集、空集：$\complement$, $\varnothing$</td>
+            <td>\complement
+                <!-- （或 \buji$\zdy$） -->
+                , \varnothing
+                <!-- （或 \kongji$\zdy$） -->
+                （不推荐用 \emptyset $\emptyset$ 更不该用 \phi $\phi$）
+            </td>
+        </tr>
+        <tr>
+            <td>并、交、含：$\cup$, $\cap$, $\subset$, $\supset$, $\subseteq$, $\supseteq$, $\subsetneqq$, $\supsetneqq$</td>
+            <td>\cup, \cap, \subset, \supset, \subseteq, \supseteq, \subsetneqq, \supsetneqq</td>
+        </tr>
+        <tr>
+            <td>属于、不属于：$\in$, $\notin$, $\ni$</td>
+            <td>\in, \notin, \ni</td>
+        </tr>
+        <tr>
+            <td>整除、不整除：$a\mid b$, $a\nmid b$</td>
+            <td>a\mid b, a\nmid b</td>
+        </tr>
+        <tr>
+            <td>组合数：$\binom{n}{m}$</td>
+            <td>\binom{n}{m}</td>
+        </tr>
+        <tr>
+            <td>同余：<br>带括号版：$a\equiv b\pmod{cd}$<br>不带括号：$a\equiv b\mod cd$<br>小间距版：$a\equiv b\bmod cd$</td>
+            <td>带括号版：a\equiv b\pmod{cd}<br>不带括号：a\equiv b\mod cd<br>小间距版：a\equiv b\bmod cd</td>
+        </tr>
+        <tr>
+            <td>分段函数：<br>$f(x)=\begin{cases} x & x>1 \\ -x & x<-1 \end{cases}$</td>
+            <td><code>f(x)=\begin{cases} x & x>1 \\ -x & x<-1 \end{cases}</code></td>
+        </tr>
+        <tr>
+            <td>上下划线：$\overline{abc}$, $\underline{xyz}$</td>
+            <td>\overline{abc}, \underline{xyz}</td>
+        </tr>
+        <tr>
+            <td>上下括号：$\underbrace{1+\cdots+1}_{n\text{个}}$ , $\overbrace{1+\cdots+1}^{n\text{个}}$</td>
+            <td>\underbrace{1+\cdots+1}_{n\text{个}}, \overbrace{1+\cdots+1}^{n\text{个}}</td>
+        </tr>
+    </table>
+    <br>如果想看更完整的符号代码表，可以看 
+    <a href="https://texdoc.org/serve/lshort-zh-cn.pdf/0#page.54" target="_blank">https://texdoc.org/serve/lshort-zh-cn.pdf/0#page.54</a>、
+    <a href="https://oeis.org/wiki/List_of_LaTeX_mathematical_symbols" target="_blank">https://oeis.org/wiki/List_of_LaTeX_mathematical_symbols</a>
+        等，或自行上网搜索“LaTeX符号大全”会有大把。<br>
+        
+
+
+
+    <br>
+    <hr>
+
+    <h2>环境</h2>
+
+    <!-- 初学者可以先忽略本节。
+<br><br> -->
+    环境是指 <code>\begin{...} ... \end{...}</code> 这样的代码<for2>，环境在 LaTeX 中不一定要用来打公式，但这里我们只介绍常用数学环境</for2>。
+<br><br>
+<strong>多行公式环境</strong>
+<br><br>
+<b>最常用的：</b>align（自动编号）或 align*（无编号）或 aligned（无编号，次环境（稍后解释））<br>
+<pre>\begin{align}
+f(x) & = ax^2+bx+c\\
+& = a(x-x_1)(x-x_2)\\
+& = \cdots
+\end{align}</pre>显示：
+\begin{align}
+f(x) & = ax^2+bx+c\\
+& = a(x-x_1)(x-x_2)\\
+& = \cdots
+\end{align}
+注：在 & 处对齐，<code>\\</code> 为换行，最后一行后面不必再换行。
+<br><br>
+<b>多行居中：</b>gather 或 gather* 或 gathered，它们与 align 的区别是所有行都居中对齐，所以里面无需用 &<br>
+<pre>\begin{gather}
+f(x) = ax^2+bx+c+00\\
+= a(x-x_1)(x-x_2)\\
+= \cdots
+\end{gather}</pre>显示：
+\begin{gather}
+f(x) = ax^2+bx+c+00\\
+= a(x-x_1)(x-x_2)\\
+= \cdots
+\end{gather}
+<br>
+如果不想某些行编号，可以在该行的公式后 <code>\\</code> 前加 \notag；<br>
+要引用编号，先在该行加入标签 <code>\label{...}</code> 然后用 <code>\eqref{...}</code> 来引用，例：
+<pre>\begin{align}
+f(x) & = ax^2+bx+c \notag \\
+& = a(x-x_1)(x-x_2) \label{asdf01234} \\
+& = \cdots
+\end{align}</pre>显示：
+\begin{align}
+f(x) & = ax^2+bx+c \notag \\
+& = a(x-x_1)(x-x_2) \label{asdf01234} \\
+& = \cdots
+\end{align}
+然后输入 <code>\eqref{asdf01234}</code> 即得 \eqref{asdf01234}。（号码都是自动生成的，还可以点击跳转）
+<br><br>
+<b>单行编号公式：</b>equation 环境<for1>，使用方法类似，不作演示。</for1><for2>：
+<pre>\begin{equation}\label{csineq}
+\left(\sum_{k=1}^na_kb_k\right)^2\le\left(\sum_{k=1}^na_k^2\right)\left(\sum_{k=1}^nb_k^2\right).
+\end{equation}</pre>显示：
+\begin{equation}\label{csineq}
+\left(\sum_{k=1}^na_kb_k\right)^2\le\left(\sum_{k=1}^na_k^2\right)\left(\sum_{k=1}^nb_k^2\right).
+\end{equation}
+用 <code>\eqref{csineq}</code> 来引用：式 \eqref{csineq} 称为 Cauchy-Schwarz 不等式。
+</for2>
+<br><br>
+<b>关于“次环境”：</b><br>
+align 和 align* 属于顶级数学环境，只能“裸用”，即不能 <code>$\begin{align}...\end{align}$</code>。<br>
+而 aligned 与之相反，必须嵌套在数学环境中，属于次级数学环境，简称“次环境”（有些教程称之为“块环境”）。<br>
+最常见的情况就是用 aligned 输入方程组：
+<pre>$\left\{\begin{aligned}
+k &= k \\ 
+ku &= ing
+\end{aligned}\right.$</pre>显示：$\left\{\begin{aligned}
+k &= k \\ 
+ku &= ing
+\end{aligned}\right.$<br>
+gather 的同理。
+<!-- 然而，MathJax 很宽松，没有这些限制。尽管如此，还是建议按真 LaTeX 的规则来写。 -->
+分段函数的 cases、接下来的矩阵以及 array 都属于次环境。
+<br><br>
+<strong>矩阵环境系列</strong>
+<pre>$\begin{matrix}
+k & u \\
+i & n
+\end{matrix}$</pre>显示：
+$\begin{matrix}
+k & u \\
+i & n
+\end{matrix}$
+<br><br>
+将 matrix 换成 bmatrix、Bmatrix、pmatrix、vmatrix、Vmatrix 分别得不同的矩阵显示，如下表：
+\begin{array}{ccccc}
+\text{bmatrix} & \text{Bmatrix} & \text{pmatrix} & \text{vmatrix} & \text{Vmatrix}\\
+\begin{bmatrix}
+k & u \\
+i & n
+\end{bmatrix} & \begin{Bmatrix}
+k & u \\
+i & n
+\end{Bmatrix} & \begin{pmatrix}
+k & u \\
+i & n
+\end{pmatrix} & \begin{vmatrix}
+k & u \\
+i & n
+\end{vmatrix} & \begin{Vmatrix}
+k & u \\
+i & n
+\end{Vmatrix}
+\end{array}
+<br>
+<b>数学表格环境：</b>array<br>
+<pre>$\begin{array}{|l|c|r|r|} 
+\hline 
+kui & ng & oh & f... \\ 
+\hline 
+asdfadsf & 1234 & 1234 & 45678 \\ 
+\hline 
+\end{array}$</pre>显示：
+$\begin{array}{|l|c|r|r|} 
+\hline 
+kui & ng & oh & f... \\ 
+\hline 
+asdfadsf & 1234 & 1234 & 45678 \\ 
+\hline 
+\end{array}$<br>
+<for2>其中 <code>|l|c|r|r|</code> 分别四列的对齐方式且有竖线，\hline 是横线。
+（详细用法请参考任一 LaTeX 教程）<br>
+<!-- 注：tabular 环境这里暂时用不了。<br> -->
+最后来一个用 array 输入的分块矩阵：
+<pre>\[\left(\begin{array}{c|cc} 
+1&2&3\\ 
+\hline 
+4&5&6\\ 
+\end{array}\right)\]</pre>显示：
+\[\left(\begin{array}{c|cc} 
+1&2&3\\ 
+\hline 
+4&5&6\\ 
+\end{array}\right)\]
+</for2>
+
+
+    <br>
+    <hr>
+
+    <h2>kk BBS 专用自定义命令</h2>
+
+    以下命令为自定义命令，应用于我的论坛 
+    <a href="https://kuing.flarum.cloud" target="_blank">kk BBS</a>
+    ，<span style="color:Blue">非论坛用户请忽略本节。</span>
+    <br><br>
+    <for2>定义这些命令大部分是为了简化输入，还有一些是 LaTeX 默认没有的符号。<br><br></for2>
+
+    <table id="zdydmb">
+        <tr>
+            <td width="160">\vv </td>
+            <td>向量箭头，等价于 \overrightarrow <br>
+\$\vv a\$ ，\$\vv{AB}\$ 分别显示 $\vv a$ ，$\vv{AB}$ </td>
+        </tr>
+        <tr>
+            <td>\bm </td>
+            <td>用于粗体向量，等价于 \boldsymbol <br>
+\$\bm a + \bm{AB}\$ 显示 $\bm a + \bm{AB}$</td>
+        </tr>
+        <tr>
+            <td>\du </td>
+            <td>角度，等价于 ^\circ <br>
+\$30\du\$ 显示 $30\du$</td>
+        </tr>
+        <tr>
+            <td>\px </td>
+            <td>斜的平行符号<for2>（默认的平行符号命令 \parallel 是直立的 $\parallel$）</for2><br>
+\$AB\px CD\$ 显示 $AB\px CD$ </td>
+        </tr>
+        <tr>
+            <td>\pqd </td>
+            <td>平行且等于<for2>（无论 MathJax 还是真 LaTeX 都无此符号）</for2><br>
+\$AB\pqd CD\$ 显示 $AB\pqd CD$ </td>
+        </tr>
+        <tr>
+            <td>\riff 和 \liff </td>
+            <td>向右推出和向左推出，分别等价于 \implies 和 \impliedby <br>
+\$A\riff B\liff C\$ 显示 $A\riff B\liff C$ </td>
+        </tr>
+        <tr>
+            <td>\kongji 和 \buji </td>
+            <td>空集和补集，分别等价于 \varnothing 和 \complement <br>
+\$\kongji = \buji_UU\$ 显示 $\kongji = \buji_UU$</td>
+        </tr>
+        <tr>
+            <td>\veps </td>
+            <td>希腊字母 $\varepsilon$，等价于 \varepsilon </td>
+        </tr>
+        <tr>
+            <td>\rmd </td>
+            <td>直立的微积算子 d <br>
+\$\int_a^b f(x) \rmd x^2\$ 显示 $\int_a^b f(x) \rmd x^2$ </td>
+        </tr>
+        <tr>
+            <td>\abs{...} </td>
+            <td>绝对值（自动适应高度），相当于 \left| ... \right| <br>
+                \$\abs{-2-2}\$ ，\$\abs{\dfrac ab}\$ 分别显示 $\abs{-2-2}$ ，$\abs{\dfrac ab}$
+                <for2><br>
+                （试试 \$|-2-2|\$ 与 \$\abs{-2-2}\$ 看看有什么不同？）<br>
+                注：箭头向量的模不建议用它，如 $\abs{\vv b}$ 太高不好看（建议改用粗体向量） </for2></td>
+        </tr>
+        <tr>
+            <td>\S{...} </td>
+            <td>用于三角形面积，相当于 S_{\triangle ...} <br>
+\$\S{ABC}\$ 显示 $\S{ABC}$</td>
+        </tr>
+        <tr>
+            <td>\an , \bn , \cn , \xn , \Sn </td>
+            <td>分别等价于 \{a_n\} , \{b_n\} , \{c_n\} , \{x_n\} , \{S_n\} <br>
+\$\an,\bn,\cn,\xn,\Sn\$ 显示 $\an,\bn,\cn,\xn,\Sn$
+            </td>
+        </tr>
+        <tr>
+            <td>\inR , \inN , \inZ , \inC , \inQ </td>
+            <td>属于数集，分别等价于 \in\mathbb{R} 等等 <br>
+\$a\inR,b\inN,c\inZ,d\inC,e\inQ\$ 显示 $a\inR,b\inN,c\inZ,d\inC,e\inQ$</td>
+        </tr>
+        <tr>
+            <td>\Rtt </td>
+            <td>直角三角形，相当于 \text{Rt}\triangle <br>
+\$\Rtt ABC\$ 显示 $\Rtt ABC$</td>
+        </tr>
+        <tr>
+            <td>\led ... \endled </td>
+            <td>左边带大括号的方程组，相当于<br>
+                <code>\left\{\begin{aligned} ... \end{aligned}\right.</code><br>
+                <code>$\led a-1&=1 \\ b&=1+1 \endled$</code> 显示 $\led a-1&=1 \\ b&=1+1 \endled$</td>
+        </tr>
+        <tr>
+            <td>\edr ... \endedr </td>
+            <td>与上一个类似，只是大括号在右边。<br>
+                <code>$\edr a-1&=1 \\ b&=1+1 \endedr$</code> 显示 $\edr a-1&=1 \\ b&=1+1\endedr$</td>
+        </tr>
+        <tr>
+            <td>\arccot <br> \arcsinh <br> \arccosh <br> \arctanh <br> \arccoth </td>
+            <td>这几个反三角函数和反双曲函数是 LaTeX 默认没有的，所以也得自定义。
+                <for2><br>
+                而像 \sech 这种太少用就不定了，需要时用 \operatorname{sech} 即可。</for2>
+            </td>
+        </tr>
+    </table>
+    
+
+  </div>
+</body>
+
+</html>
