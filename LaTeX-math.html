@@ -270,7 +270,7 @@ f(x) & = ax^2+bx+c\\
     <table class="t_table">
         <tr>
             <td>导数：$f'(x)$, $f''(x)$, $f'''(x)$</td>
-            <td>f'(x), f''(x), f'''(x)<for1>　注：' 是单引号，'' 是俩单引号而非双引号</for1>
+            <td>f'(x), f''(x), f'''(x)<for1>　注：<code>'</code> 是单引号，<code>''</code> 是俩单引号而非双引号</for1>
             </td>
         </tr>
     </table>
@@ -322,7 +322,7 @@ f(x) & = ax^2+bx+c\\
             </td>
         </tr>
     </table>
-    <for2>【注意】不要用 $\Delta$（\Delta）来表示三角形，判别式才是 $\Delta$。<br><br>箭头系列：</for2>
+    <for2>【注意】不要用 $\Delta$（<code>\Delta</code>）来表示三角形，判别式才是 $\Delta$。<br><br>箭头系列：</for2>
     <table class="t_table">
         <tr>
             <td>$\rightarrow$, $\leftarrow$, $\leftrightarrow$, <br>$\Rightarrow$, $\Leftarrow$, $\Leftrightarrow$</td>
@@ -447,7 +447,7 @@ f(x) & = ax^2+bx+c\\
 \end{align}
 注：在 <code>&</code> 处对齐，<code>\\</code> 为换行，最后一行后面不必再换行。
 <br><br>
-<b>多行居中：</b><code>gather</code> 或 <code>gather*</code> 或 <code>gathered</code>，它们与 <code>align</code> 的区别是所有行都居中对齐，所以里面无需用 <code>&</code><br>
+<b>多行居中：</b><code>gather</code> 或 <code>gather*</code> 或 <code>gathered</code>，它们与 <code>align</code> 的区别是所有行都居中，所以里面无需用 <code>&</code><br>
 <pre>\begin{gather}
 f(x) = ax^2+bx+c+00\\
 = a(x-x_1)(x-x_2)\\
@@ -485,7 +485,7 @@ f(x) & = ax^2+bx+c \notag \\
 <br><br>
 <b>关于“次环境”：</b><br>
 <code>align</code> 和 <code>align*</code> 属于顶级数学环境，只能“裸用”，即不能 <code>$\begin{align}...\end{align}$</code>。<br>
-而 <code>aligned</code> 与之相反，必须嵌套在数学环境中，属于次级数学环境，简称“次环境”（有些教程称之为“块环境”）。<br>
+而 <code>aligned</code> 与之相反，必须嵌套在数学环境中，属于次级数学环境，简称“次环境”（有些教程叫“块环境”）。<br>
 最常见的情况就是用 <code>aligned</code> 输入方程组：
 <pre>$\left\{\begin{aligned}
 k &= k \\ 
