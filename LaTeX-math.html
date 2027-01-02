@@ -97,6 +97,19 @@
             margin: 50px auto;
             max-width: 800px;
         }
+
+        code, pre {
+            background: #F5F5F5;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        code {
+            padding: 2px 4px;
+        }
+        pre {
+            padding: 10px;
+        }
     
         #fb1,
         #fb2 {
@@ -191,7 +204,7 @@
     $\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}$<br><br><strong>2、行间公式的输入格式：</strong><br><br><span
         style="color:Blue"><span style="font-size:xx-large"><code>\[公式代码\]</code></span></span>　或者　<span
         style="color:Blue"><span style="font-size:xx-large"><code>$$公式代码$$</code></span></span><br>
-    <for2><br>＊或者使用环境（<code>\begin{...}...\end{...}</code>，后面再详讲）<br><br>提倡用前者。反斜杠 \ 在 F11 下边（台式机键盘），也要在 <span
+    <for2><br>＊或者使用环境（<code>\begin{...}...\end{...}</code>，后面再详讲）<br><br>提倡用前者。反斜杠 <code>\</code> 在 F11 下边（台式机键盘），也要在 <span
             style="color:Blue">纯英文输入法状态下</span> 输入。<br></for2><br>例 2.1：<code>\[a^2+x_3=C_n^m\]</code> 显示
     \[a^2+x_3=C_n^m\]例
     2.2：<for2><code>\[a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}\]</code> 显示 \[a_n+1=a_{n+1}+\sqrt{n}+\frac{1}{n}\]例 2.3：</for2><code>\[\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}\]</code> 显示 \[\sum_{k=1}^n\frac{1}{k^2}=\frac{\pi^2}{6}\]
@@ -216,8 +229,8 @@ f(x) & = ax^2+bx+c\\
             <td>x^n, x^{123}, x_n, x_{123}, C_n^m, C_{100}^{50}</td>
         </tr>
     </table>
-    <for2>【注意】当上标或下标非单个字符时要用 { } 括起来，否则只会对首个字符生效，如 <code>$x^10$</code> 显示 $x^10$，下同。<br><br><span
-            style="color:Blue">对数、三角函数等常用的专有函数名都有其相应命令，输入方法只需在函数名前加 \ 即可</span>，如 \ln 、\sin 等，显示为直立体。<br></for2>
+    <for2>【注意】当上标或下标非单个字符时要用 <code>{ }</code> 括起来，否则只会对首个字符生效，如 <code>$x^10$</code> 显示 $x^10$，下同。<br><br><span
+            style="color:Blue">对数、三角函数等常用的专有函数名都有其相应命令，输入方法只需在函数名前加 <code>\</code> 即可</span>，如 <code>\ln</code>、<code>\sin</code> 等，显示为直立体。<br></for2>
     <table class="t_table">
         <tr>
             <td>对数、三角函数：<br>$\log_ab$, $\ln x$, $\lg10$, $\sin x$, $\cos2x$, <br>$\tan\pi$, $\cot^222$, $\arcsin x$,
@@ -228,7 +241,8 @@ f(x) & = ax^2+bx+c\\
                 x$\zdy$</td> -->
         </tr>
     </table>
-    <for2>【注意】\ln 与 x 之间的空格不能少，\sin x 也是，而 \cos2x、\tan\pi 就无所谓，也就是说：命令与其后的英文字母不能直接相连，下同。
+    <for2>【注意】<code>\ln</code> 与 <code>x</code> 之间的空格不能少，<code>\sin x</code> 也是，而 <code>\cos2x</code>、<code>\tan\pi</code> 就无所谓，也就是说：<span
+            style="color:Blue">命令与其后的英文字母不能直接相连</span>，下同。
         <!-- <br>＊默认没有的 \arccot, \arcsinh, \arccosh, \arctanh, \arccoth 现在论坛也定义了，而像 \sech 这种太少用就不定了，需要时用 \operatorname{sech} 即可。 -->
         <br><br></for2>
     <table class="t_table">
@@ -243,16 +257,16 @@ f(x) & = ax^2+bx+c\\
             <td>\frac{1}{2}, \frac{1}{23}, \frac{a}{b}, \frac{x}{y+z}</td>
         </tr>
     </table>
-    <for2>＊由于单个字符可省略花括号，所以它们可以简写成 \frac12, \frac1{23}, \frac ab, \frac x{y+z}, \sqrt a, \sqrt2, \sqrt[3]2，甚至 \frac\pi2
+    <for2>＊由于单个字符可省略花括号，所以它们可以简写成 <code>\frac12</code>, <code>\frac1{23}</code>, <code>\frac ab</code>, <code>\frac x{y+z}</code>, <code>\sqrt a</code>, <code>\sqrt2</code>, <code>\sqrt[3]2</code>，甚至 <code>\frac\pi2</code>
         也可以。<br><br></for2>
     <table class="t_table">
         <tr>
             <td>花括号的输出：$\{abc\}$</td>
-            <td>\{abc\}<for1>　注：因花括号用作代码中的分组，要输出其本身就要加 \ ，其他括号无需加</for1>
+            <td>\{abc\}<for1>　注：因花括号用作代码中的分组，要输出其本身就要加 <code>\</code> ，其他括号无需加</for1>
             </td>
         </tr>
     </table>
-    <for2>这是因为 {...} 用于代码中表示整体，故直接输入 {abc} 是显示不出花括号的。（其他括号无此问题）<br><br></for2>
+    <for2>这是因为 <code>{...}</code> 用于代码中表示整体，故直接输入 <code>{abc}</code> 是显示不出花括号的。（其他括号无此问题）<br><br></for2>
     <table class="t_table">
         <tr>
             <td>导数：$f'(x)$, $f''(x)$, $f'''(x)$</td>
@@ -260,7 +274,7 @@ f(x) & = ax^2+bx+c\\
             </td>
         </tr>
     </table>
-    <for2>【注意】导数的输入在 LaTeX 中是最方便的，<span style="color:Blue">不用打上标</span>，就直接打一撇 '
+    <for2>【注意】导数的输入在 LaTeX 中是最方便的，<span style="color:Blue">不用打上标</span>，就直接打一撇 <code>'</code>
         就行，也就是按一下键盘上的“右单引号”键（台式机键盘在中括号下面），二阶导数就打两撇（是按两次，而 <span style="color:Blue">不是按双引号键！</span>），三阶就三撇，如此类推。<br><br>
     </for2>
     <table class="t_table">
@@ -351,7 +365,7 @@ f(x) & = ax^2+bx+c\\
             </td>
         </tr>
     </table>
-    <for2>记忆方法：单线小写，双线大写，长线+long，否定+n，斜线 ne=north east, sw=south west 等。<br>另外 \vec 只适用于单个字母的向量
+    <for2>记忆方法：单线小写，双线大写，长线+long，否定+n，斜线 ne=north east, sw=south west 等。<br>另外 <code>\vec</code> 只适用于单个字母的向量
         <!-- （建议单字母向量用粗体：\bm a$\zdy$ 效果 $\bm a$） -->
         。<br><br></for2>
     <table class="t_table">
@@ -420,7 +434,7 @@ f(x) & = ax^2+bx+c\\
 <br><br>
 <strong>多行公式环境</strong>
 <br><br>
-<b>最常用的：</b>align（自动编号）或 align*（无编号）或 aligned（无编号，次环境（稍后解释））<br>
+<b>最常用的：</b><code>align</code>（自动编号）或 <code>align*</code>（无编号）或 <code>aligned</code>（无编号，次环境，稍后解释）<br>
 <pre>\begin{align}
 f(x) & = ax^2+bx+c\\
 & = a(x-x_1)(x-x_2)\\
@@ -431,9 +445,9 @@ f(x) & = ax^2+bx+c\\
 & = a(x-x_1)(x-x_2)\\
 & = \cdots
 \end{align}
-注：在 & 处对齐，<code>\\</code> 为换行，最后一行后面不必再换行。
+注：在 <code>&</code> 处对齐，<code>\\</code> 为换行，最后一行后面不必再换行。
 <br><br>
-<b>多行居中：</b>gather 或 gather* 或 gathered，它们与 align 的区别是所有行都居中对齐，所以里面无需用 &<br>
+<b>多行居中：</b><code>gather</code> 或 <code>gather*</code> 或 <code>gathered</code>，它们与 <code>align</code> 的区别是所有行都居中对齐，所以里面无需用 <code>&</code><br>
 <pre>\begin{gather}
 f(x) = ax^2+bx+c+00\\
 = a(x-x_1)(x-x_2)\\
@@ -445,7 +459,7 @@ f(x) = ax^2+bx+c+00\\
 = \cdots
 \end{gather}
 <br>
-如果不想某些行编号，可以在该行的公式后 <code>\\</code> 前加 \notag；<br>
+如果不想某些行编号，可以在该行的公式后 <code>\\</code> 前加 <code>\notag</code>；<br>
 要引用编号，先在该行加入标签 <code>\label{...}</code> 然后用 <code>\eqref{...}</code> 来引用，例：
 <pre>\begin{align}
 f(x) & = ax^2+bx+c \notag \\
@@ -459,7 +473,7 @@ f(x) & = ax^2+bx+c \notag \\
 \end{align}
 然后输入 <code>\eqref{asdf01234}</code> 即得 \eqref{asdf01234}。（号码都是自动生成的，还可以点击跳转）
 <br><br>
-<b>单行编号公式：</b>equation 环境<for1>，使用方法类似，不作演示。</for1><for2>：
+<b>单行编号公式：</b><code>equation</code> 环境<for1>，使用方法类似，不作演示。</for1><for2>：
 <pre>\begin{equation}\label{csineq}
 \left(\sum_{k=1}^na_kb_k\right)^2\le\left(\sum_{k=1}^na_k^2\right)\left(\sum_{k=1}^nb_k^2\right).
 \end{equation}</pre>显示：
@@ -470,9 +484,9 @@ f(x) & = ax^2+bx+c \notag \\
 </for2>
 <br><br>
 <b>关于“次环境”：</b><br>
-align 和 align* 属于顶级数学环境，只能“裸用”，即不能 <code>$\begin{align}...\end{align}$</code>。<br>
-而 aligned 与之相反，必须嵌套在数学环境中，属于次级数学环境，简称“次环境”（有些教程称之为“块环境”）。<br>
-最常见的情况就是用 aligned 输入方程组：
+<code>align</code> 和 <code>align*</code> 属于顶级数学环境，只能“裸用”，即不能 <code>$\begin{align}...\end{align}$</code>。<br>
+而 <code>aligned</code> 与之相反，必须嵌套在数学环境中，属于次级数学环境，简称“次环境”（有些教程称之为“块环境”）。<br>
+最常见的情况就是用 <code>aligned</code> 输入方程组：
 <pre>$\left\{\begin{aligned}
 k &= k \\ 
 ku &= ing
@@ -480,9 +494,9 @@ ku &= ing
 k &= k \\ 
 ku &= ing
 \end{aligned}\right.$<br>
-gather 的同理。
+<code>gather</code> 的同理。
 <!-- 然而，MathJax 很宽松，没有这些限制。尽管如此，还是建议按真 LaTeX 的规则来写。 -->
-分段函数的 cases、接下来的矩阵以及 array 都属于次环境。
+分段函数的 <code>cases</code>、接下来的矩阵以及 <code>array</code> 都属于次环境。
 <br><br>
 <strong>矩阵环境系列</strong>
 <pre>$\begin{matrix}
@@ -494,7 +508,7 @@ k & u \\
 i & n
 \end{matrix}$
 <br><br>
-将 matrix 换成 bmatrix、Bmatrix、pmatrix、vmatrix、Vmatrix 分别得不同的矩阵显示，如下表：
+将 <code>matrix</code> 换成 <code>bmatrix</code>、<code>Bmatrix</code>、<code>pmatrix</code>、<code>vmatrix</code>、<code>Vmatrix</code> 分别得不同的矩阵显示，如下表：
 \begin{array}{ccccc}
 \text{bmatrix} & \text{Bmatrix} & \text{pmatrix} & \text{vmatrix} & \text{Vmatrix}\\
 \begin{bmatrix}
@@ -515,7 +529,7 @@ i & n
 \end{Vmatrix}
 \end{array}
 <br>
-<b>数学表格环境：</b>array<br>
+<b>数学表格环境：</b><code>array</code><br>
 <pre>$\begin{array}{|l|c|r|r|} 
 \hline 
 kui & ng & oh & f... \\ 
@@ -530,10 +544,10 @@ kui & ng & oh & f... \\
 asdfadsf & 1234 & 1234 & 45678 \\ 
 \hline 
 \end{array}$<br>
-<for2>其中 <code>|l|c|r|r|</code> 分别四列的对齐方式且有竖线，\hline 是横线。
+<for2>其中 <code>|l|c|r|r|</code> 分别四列的对齐方式且有竖线，<code>\hline</code> 是横线。
 （详细用法请参考任一 LaTeX 教程）<br>
 <!-- 注：tabular 环境这里暂时用不了。<br> -->
-最后来一个用 array 输入的分块矩阵：
+最后来一个用 <code>array</code> 输入的分块矩阵：
 <pre>\[\left(\begin{array}{c|cc} 
 1&2&3\\ 
 \hline 
